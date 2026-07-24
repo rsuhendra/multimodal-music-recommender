@@ -1,0 +1,24 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Environments and secrets
+.env
+.venv/
+venv/
+
+# Downloaded datasets and model weights
+data/
+models/
+*.mp3
+*.wav
+*.flac
+*.safetensors
+
+# Generated manifests, embeddings, and retrieval outputs
+fma_balanced_*.csv
+fma_clap_index/
+fma_clap_test/
+selected_tracks.csv
+query_embedding.npy
+

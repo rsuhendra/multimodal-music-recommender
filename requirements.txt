@@ -1,0 +1,10 @@
+accelerate>=1.0
+huggingface-hub>=0.27
+librosa>=0.10
+numpy>=1.26
+pandas>=2.1
+pillow>=10
+soundfile>=0.12
+torch>=2.2
+tqdm>=4.66
+transformers>=4.49
