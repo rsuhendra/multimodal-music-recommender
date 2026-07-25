@@ -9,3 +9,4 @@ soundfile>=0.12
 torch>=2.2
 tqdm>=4.66
 transformers>=4.49
+torchvision>=0.17
