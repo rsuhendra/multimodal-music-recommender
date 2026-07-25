@@ -6,7 +6,8 @@ precomputed audio catalog.
 
 ## Pipeline
 
-1. Sample a balanced 800-track catalog from FMA Small.
+1. Download a small, balanced catalog from FMA Small without fetching its
+   complete 7.2 GiB archive.
 2. Precompute normalized CLAP embeddings for the catalog.
 3. Use Qwen2.5-VL-3B-Instruct to create or update a music brief from an image,
    optional text, and the previous brief.
@@ -27,7 +28,31 @@ from Git.
 
 ## Scripts
 
-### Build the balanced FMA manifest
+### Download a balanced FMA sample
+
+The default command downloads three tracks from each of FMA Small's eight
+genres (24 tracks total). It first reads lightweight metadata through the
+Hugging Face Dataset Viewer API and then downloads only the chosen audio.
+
+```bash
+python scripts/download_fma_sample.py \
+  --per-genre 3 \
+  --output-dir data/fma_sample \
+  --seed 42 \
+  --max-per-artist 1
+```
+
+This creates `data/fma_sample/audio/`, `data/fma_sample/manifest.csv`, and a
+small reproducibility record in `data/fma_sample/sample_config.json`. Rerunning
+the same command skips audio files that were already downloaded.
+
+To build the original 800-track catalog, change `--per-genre 3` to
+`--per-genre 100`.
+
+### Build a manifest from an existing FMA download
+
+If `fma_small.zip` and the FMA metadata are already available locally, the
+original offline sampling path remains supported:
 
 ```bash
 python scripts/subsample_fma.py \
@@ -43,7 +68,7 @@ python scripts/subsample_fma.py \
 
 ```bash
 python scripts/embed_fma_clap.py \
-  fma_balanced_800.csv \
+  data/fma_sample/manifest.csv \
   --output-dir fma_clap_index \
   --batch-size 16 \
   --device cuda \
